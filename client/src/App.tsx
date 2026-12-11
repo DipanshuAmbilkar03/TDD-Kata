@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
+import { SmoothScroll } from '@/components/smooth-scroll';
+import { getLenis } from '@/lib/smooth-scroll';
 import { RequireAdmin, RequireAuth } from '@/components/require-auth';
 import { EventsPage } from '@/pages/events-page';
 import { BookingsPage } from '@/pages/bookings-page';
@@ -14,7 +16,10 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    const lenis = getLenis();
+
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname]);
 
   return null;
@@ -35,6 +40,7 @@ function SiteLayout() {
 export function App() {
   return (
     <>
+      <SmoothScroll />
       <ScrollToTop />
       <Routes>
         <Route element={<SiteLayout />}>
