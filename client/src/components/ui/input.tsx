@@ -7,7 +7,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<'in
       ref={ref}
       type={type}
       className={cn(
-        'flex h-11 w-full border border-ink/25 bg-paper-2 px-3.5 text-sm text-ink shadow-[inset_0_1px_0_rgba(21,19,15,0.04)] outline-none transition-colors placeholder:text-muted/65 focus:border-ink focus:ring-2 focus:ring-coral/35 disabled:cursor-not-allowed disabled:opacity-50',
+        'flex h-11 w-full rounded-[4px] border border-line-strong bg-paper-2 px-3.5 text-sm text-ink shadow-[inset_0_1px_0_rgba(21,19,15,0.04)] outline-none transition-colors placeholder:text-muted/85 focus:border-ink focus:ring-2 focus:ring-accent/35 disabled:cursor-not-allowed disabled:opacity-50',
         type === 'datetime-local' && 'font-mono text-[0.78rem]',
         type === 'date' && 'font-mono text-[0.78rem]',
         className,

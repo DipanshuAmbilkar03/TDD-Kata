@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type RefObject } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Check, Minus, Plus, Ticket } from 'lucide-react';
 import { toast } from 'sonner';
@@ -14,9 +14,10 @@ interface BookingDialogProps {
   event: EventItem | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
-export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps) {
+export function BookingDialog({ event, open, onOpenChange, returnFocusRef }: BookingDialogProps) {
   const { user } = useAuth();
   const location = useLocation();
   const bookTickets = useBookTickets();
@@ -48,9 +49,17 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl p-0">
+      <DialogContent
+        className="max-w-xl p-0 sm:p-0"
+        onCloseAutoFocus={(event) => {
+          if (!returnFocusRef?.current) return;
+          event.preventDefault();
+          const target = returnFocusRef.current;
+          window.setTimeout(() => target.focus(), 0);
+        }}
+      >
         <div className="border-b border-ink/12 bg-paper px-6 py-5 sm:px-8">
-          <p className="label-caps text-coral-deep">
+          <p className="label-caps text-accent-deep">
             {confirmation ? 'Seats held' : 'Book tickets'}
           </p>
           {confirmation ? (
@@ -66,6 +75,11 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
               <DialogDescription className="mt-2.5 text-[0.82rem]">
                 {formatFullDate(event.startAt)} · {event.venue}
               </DialogDescription>
+              {event.description && (
+                <p className="mt-3 border-l-2 border-accent pl-3 text-[0.82rem] leading-relaxed text-ink-soft">
+                  {event.description}
+                </p>
+              )}
             </>
           )}
         </div>
@@ -100,15 +114,15 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
             <div className="perforation my-5" aria-hidden="true" />
 
             {unavailable ? (
-              <p className="border border-coral/30 bg-coral/5 px-4 py-3 text-sm text-coral-deep">
+              <p className="rounded-[4px] border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger-deep">
                 {event.hasStarted
                   ? 'Ticket sales closed when this event started.'
                   : 'Every seat has gone. Try another night.'}
               </p>
             ) : !user ? (
-              <div className="border border-ink/15 bg-paper px-5 py-5">
+              <div className="rounded-[4px] border border-ink/15 bg-paper px-5 py-5">
                 <p className="flex items-center gap-2 font-display text-lg font-semibold text-ink">
-                  <Ticket className="h-4 w-4 text-coral" aria-hidden="true" />
+                  <Ticket className="h-4 w-4 text-accent" aria-hidden="true" />
                   Sign in to take a seat
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">
@@ -126,7 +140,7 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
                   <Link
                     to="/register"
                     state={{ from: location.pathname }}
-                    className="font-semibold text-ink underline decoration-coral decoration-2 underline-offset-2"
+                    className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-2"
                   >
                     Create an account
                   </Link>
@@ -143,7 +157,7 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
                         : 'Up to 12 at a time'}
                     </p>
                   </div>
-                  <div className="flex items-center border border-ink/25 bg-paper-2">
+                  <div className="flex items-center overflow-hidden rounded-[4px] border border-ink/25 bg-paper-2">
                     <button
                       type="button"
                       onClick={() => changeTickets(tickets - 1)}
@@ -186,7 +200,7 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
                 {error && (
                   <p
                     role="alert"
-                    className="mt-4 border border-coral/35 bg-coral/5 px-4 py-2.5 text-sm text-coral-deep"
+                    className="mt-4 rounded-[4px] border border-danger/35 bg-danger/5 px-4 py-2.5 text-sm text-danger-deep"
                   >
                     {error}
                   </p>
@@ -220,7 +234,7 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
 function ConfirmationView({ booking, onDone }: { booking: BookingItem; onDone: () => void }) {
   return (
     <div className="px-6 py-6 sm:px-8">
-      <div className="die-cut animate-stamp relative border border-ink/25 bg-paper-2 p-5 shadow-lift-sm">
+      <div className="die-cut animate-stamp relative rounded-[4px] border border-ink/25 bg-paper-2 p-5 shadow-lift-sm">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="label-caps text-moss">Admit · Confirmed</p>
@@ -261,7 +275,7 @@ function ConfirmationView({ booking, onDone }: { booking: BookingItem; onDone: (
         Keep this reference. You can cancel from{' '}
         <Link
           to="/bookings"
-          className="font-semibold text-ink underline decoration-coral decoration-2 underline-offset-2"
+          className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-2"
         >
           My bookings
         </Link>{' '}

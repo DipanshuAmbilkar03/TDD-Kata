@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Asterisk } from 'lucide-react';
 import {
   categoryLabel,
   formatDateBlock,
@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 
 interface EventCardProps {
   event: EventItem;
-  onSelect: (event: EventItem) => void;
+  onSelect: (event: EventItem, trigger: HTMLButtonElement) => void;
   index?: number;
 }
 
@@ -22,72 +22,78 @@ export function EventCard({ event, onSelect, index = 0 }: EventCardProps) {
 
   return (
     <article
-      className="group relative animate-rise"
+      className="group relative h-full animate-rise"
       style={{ animationDelay: `${Math.min(index, 5) * 35}ms` }}
     >
       <button
         type="button"
-        onClick={() => onSelect(event)}
-        aria-label={`${event.name} at ${event.venue}, ${date.month} ${date.day}. ${soldOut ? 'Unavailable' : `From ${formatPrice(event.ticketPrice)}`}`}
+        onClick={(clickEvent) => onSelect(event, clickEvent.currentTarget)}
+        aria-label={`${event.name} at ${event.venue}, ${date.month} ${date.day}. ${soldOut ? 'Unavailable' : `From ${formatPrice(event.ticketPrice)}`}. View details.`}
         className={cn(
-          'flex h-full w-full flex-col border border-ink/15 bg-paper-2 text-left transition-all duration-200',
-          'hover:-translate-y-1 hover:border-ink/35 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-paper',
+          'flex h-full w-full flex-col overflow-hidden rounded-[4px] border border-ink/30 bg-paper-2 text-left',
+          'transition-[transform,box-shadow,border-color] duration-200 ease-out',
+          'hover:-translate-y-1 hover:border-ink hover:shadow-[5px_5px_0_0_var(--color-accent)]',
+          'active:translate-y-0 active:shadow-[2px_2px_0_0_var(--color-ink)] active:duration-75',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper',
         )}
       >
+        <div className="relative flex items-center justify-between gap-3 overflow-hidden bg-ink px-4 py-2 text-paper">
+          <span className="flex min-w-0 items-center gap-2 font-mono text-[0.58rem] font-bold uppercase tracking-[0.18em]">
+            <Asterisk className="h-3 w-3 shrink-0 text-accent-bright" aria-hidden="true" />
+            <span className="truncate">{categoryLabel(event.category)}</span>
+          </span>
+          <span className="shrink-0 font-mono text-[0.52rem] uppercase tracking-[0.14em] text-paper/60">
+            {event.eventCode}
+          </span>
+        </div>
+
         <div className="flex items-stretch border-b border-ink/12">
-          <div className="flex w-16 shrink-0 flex-col items-center justify-center border-r border-ink/12 py-3">
-            <span className="font-mono text-[0.58rem] font-bold uppercase tracking-[0.2em] text-coral-deep">
+          <div className="flex w-16 shrink-0 flex-col items-center justify-center border-r border-ink/12 bg-paper py-2.5">
+            <span className="font-mono text-[0.52rem] font-bold uppercase tracking-[0.18em] text-accent-deep">
               {date.month}
             </span>
-            <span className="mt-0.5 font-display text-2xl font-semibold leading-none text-ink">
+            <span className="mt-0.5 font-display text-[1.55rem] font-semibold leading-none text-ink">
               {date.day}
             </span>
           </div>
-          <div className="flex min-w-0 flex-1 items-center justify-between gap-3 px-4 py-3">
+          <div className="flex min-w-0 flex-1 items-center justify-between gap-3 px-4 py-2">
             <div className="min-w-0">
-              <p className="font-mono text-[0.58rem] font-bold uppercase tracking-[0.16em] text-muted">
-                {categoryLabel(event.category)}
+              <p className="font-mono text-[0.5rem] font-bold uppercase tracking-[0.16em] text-muted">
+                Showtime
               </p>
-              <p className="mt-0.5 text-[0.72rem] font-medium text-ink-soft">
+              <p className="mt-0.5 truncate text-[0.78rem] font-medium text-ink-soft">
                 {formatEventTime(event.startAt)}
               </p>
             </div>
-            <span className="font-mono text-[0.55rem] uppercase tracking-[0.12em] text-muted/70">
-              {event.eventCode}
-            </span>
+            <div className="barcode h-6 w-12 shrink-0 text-ink/25" aria-hidden="true" />
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-          <h3 className="font-display text-[1.35rem] font-semibold leading-[1.12] text-ink transition-colors group-hover:text-coral-deep">
+        <div className="flex flex-1 flex-col px-5 pb-4 pt-3">
+          <h3 className="line-clamp-2 font-display text-[1.22rem] font-semibold leading-[1.12] text-ink">
             {event.name}
           </h3>
-          <p className="mt-2 flex items-center gap-1.5 text-[0.8rem] text-muted">
-            <span className="inline-block h-1 w-1 bg-coral" aria-hidden="true" />
+          <p className="mt-1.5 flex items-center gap-1.5 truncate text-[0.76rem] text-muted">
+            <span className="inline-block h-1 w-1 shrink-0 bg-accent" aria-hidden="true" />
             {event.venue}
           </p>
-          {event.description && (
-            <p className="mt-3 line-clamp-2 text-[0.82rem] leading-relaxed text-muted/90">
-              {event.description}
-            </p>
-          )}
 
-          <div className="mt-auto pt-5">
-            <div className="perforation mb-3.5 opacity-70" aria-hidden="true" />
+          <div className="mt-auto pt-3">
+            <div className="perforation mb-2.5 opacity-70" aria-hidden="true" />
             <div className="flex items-end justify-between gap-3">
               <div>
-                <p className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-muted">
+                <p className="font-mono text-[0.5rem] uppercase tracking-[0.16em] text-muted">
                   From
                 </p>
-                <p className="mt-0.5 font-display text-lg font-semibold text-ink">
+                <p className="mt-0.5 font-display text-lg font-semibold leading-none text-ink">
                   {formatPrice(event.ticketPrice)}
                 </p>
               </div>
               <div className="flex items-center gap-2.5">
                 <span
                   className={cn(
-                    'font-mono text-[0.58rem] font-bold uppercase tracking-[0.12em]',
-                    soldOut ? 'text-coral-deep' : scarce ? 'text-coral-deep' : 'text-moss',
+                    'font-mono text-[0.55rem] font-bold uppercase tracking-[0.1em]',
+                    soldOut ? 'text-danger-deep' : scarce ? 'text-accent-deep' : 'text-moss',
                   )}
                 >
                   {event.hasStarted
@@ -98,10 +104,10 @@ export function EventCard({ event, onSelect, index = 0 }: EventCardProps) {
                 </span>
                 <span
                   className={cn(
-                    'flex h-8 w-8 items-center justify-center border border-ink/20 transition-colors',
+                    'flex h-8 w-8 items-center justify-center rounded-[4px] border transition-all duration-200',
                     soldOut
-                      ? 'bg-transparent text-muted/50'
-                      : 'bg-ink text-paper group-hover:border-coral group-hover:bg-coral',
+                      ? 'border-ink/20 bg-transparent text-muted/50'
+                      : 'border-ink bg-ink text-paper group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-accent group-hover:bg-accent group-hover:text-white',
                   )}
                   aria-hidden="true"
                 >
@@ -118,23 +124,22 @@ export function EventCard({ event, onSelect, index = 0 }: EventCardProps) {
 
 export function EventCardSkeleton() {
   return (
-    <div className="border border-ink/10 bg-paper-2">
+    <div className="flex min-h-[14.5rem] flex-col overflow-hidden rounded-[4px] border border-ink/10 bg-paper-2">
+      <div className="h-8 animate-pulse bg-ink/80" />
       <div className="flex border-b border-ink/10">
-        <div className="h-[4.4rem] w-16 animate-pulse border-r border-ink/10 bg-ink/5" />
+        <div className="h-14 w-16 animate-pulse border-r border-ink/10 bg-ink/5" />
         <div className="flex-1 space-y-2 px-4 py-3">
-          <div className="h-2 w-16 animate-pulse bg-ink/8" />
-          <div className="h-2.5 w-10 animate-pulse bg-ink/8" />
+          <div className="h-1.5 w-12 animate-pulse bg-ink/8" />
+          <div className="h-2 w-9 animate-pulse bg-ink/8" />
         </div>
       </div>
-      <div className="space-y-3 p-5">
+      <div className="flex flex-1 flex-col p-4">
         <div className="h-5 w-4/5 animate-pulse bg-ink/8" />
-        <div className="h-3 w-2/5 animate-pulse bg-ink/6" />
-        <div className="h-3 w-full animate-pulse bg-ink/5" />
-        <div className="h-3 w-3/4 animate-pulse bg-ink/5" />
-        <div className="perforation mt-6 opacity-50" />
-        <div className="flex justify-between">
+        <div className="mt-1.5 h-3 w-2/5 animate-pulse bg-ink/6" />
+        <div className="perforation mt-auto opacity-50" />
+        <div className="mt-2.5 flex justify-between">
           <div className="h-6 w-16 animate-pulse bg-ink/8" />
-          <div className="h-8 w-20 animate-pulse bg-ink/6" />
+          <div className="h-8 w-24 animate-pulse bg-ink/6" />
         </div>
       </div>
     </div>

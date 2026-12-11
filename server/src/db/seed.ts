@@ -27,7 +27,7 @@ const DEMO_EVENTS: SeedEvent[] = [
     daysFromNow: 10,
     hourUtc: 14,
     minuteUtc: 0,
-    price: 65,
+    price: 1200,
     seats: 240,
   },
   {
@@ -40,7 +40,7 @@ const DEMO_EVENTS: SeedEvent[] = [
     daysFromNow: 18,
     hourUtc: 13,
     minuteUtc: 30,
-    price: 120,
+    price: 4500,
     seats: 160,
   },
   {
@@ -53,7 +53,7 @@ const DEMO_EVENTS: SeedEvent[] = [
     daysFromNow: 25,
     hourUtc: 15,
     minuteUtc: 0,
-    price: 48,
+    price: 850,
     seats: 120,
   },
   {
@@ -66,7 +66,7 @@ const DEMO_EVENTS: SeedEvent[] = [
     daysFromNow: 32,
     hourUtc: 13,
     minuteUtc: 45,
-    price: 35,
+    price: 600,
     seats: 800,
   },
   {
@@ -79,7 +79,7 @@ const DEMO_EVENTS: SeedEvent[] = [
     daysFromNow: 40,
     hourUtc: 16,
     minuteUtc: 0,
-    price: 28,
+    price: 499,
     seats: 90,
   },
   {
@@ -92,7 +92,7 @@ const DEMO_EVENTS: SeedEvent[] = [
     daysFromNow: 47,
     hourUtc: 10,
     minuteUtc: 0,
-    price: 75,
+    price: 1500,
     seats: 24,
   },
 ];

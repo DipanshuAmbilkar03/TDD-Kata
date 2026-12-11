@@ -17,26 +17,31 @@ export function TicketMark({
       />
       <path
         d="M17.5 16v16"
-        stroke="var(--color-coral)"
+        stroke={inverted ? 'var(--color-accent-bright)' : 'var(--color-accent-deep)'}
         strokeWidth="1.6"
         strokeDasharray="2.4 3.2"
       />
-      <circle cx="27.5" cy="24" r="3.4" fill="var(--color-coral)" />
+      <circle
+        cx="27.5"
+        cy="24"
+        r="3.4"
+        fill={inverted ? 'var(--color-accent-bright)' : 'var(--color-accent-deep)'}
+      />
     </svg>
   );
 }
 
 export function Logo({ inverted = false }: { inverted?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
+    <span className="inline-flex shrink-0 items-center gap-2.5">
       <TicketMark
         inverted={inverted}
-        className={cn('h-8 w-8', inverted ? 'text-paper' : 'text-ink')}
+        className={cn('h-7 w-7 shrink-0 sm:h-8 sm:w-8', inverted ? 'text-paper' : 'text-ink')}
       />
-      <span className="flex flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none">
         <span
           className={cn(
-            'display-soft text-[1.35rem] font-semibold tracking-[-0.03em]',
+            'display-soft whitespace-nowrap text-[1.2rem] font-semibold tracking-[-0.03em] sm:text-[1.35rem]',
             inverted ? 'text-paper' : 'text-ink',
           )}
         >
@@ -44,7 +49,7 @@ export function Logo({ inverted = false }: { inverted?: boolean }) {
         </span>
         <span
           className={cn(
-            'mt-1 font-mono text-[0.52rem] uppercase tracking-[0.26em]',
+            'mt-1 hidden font-mono text-[0.52rem] uppercase tracking-[0.26em] sm:block',
             inverted ? 'text-paper/55' : 'text-muted',
           )}
         >
@@ -57,7 +62,7 @@ export function Logo({ inverted = false }: { inverted?: boolean }) {
 
 export function LogoLink({ inverted = false }: { inverted?: boolean }) {
   return (
-    <Link to="/" aria-label="Admit One — home" className="group inline-flex">
+    <Link to="/" aria-label="Admit One — home" className="group inline-flex shrink-0">
       <Logo inverted={inverted} />
     </Link>
   );

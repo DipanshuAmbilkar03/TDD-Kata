@@ -94,10 +94,10 @@ describe('BookingDialog', () => {
 
     renderDialog();
     expect(screen.getByRole('heading', { name: 'Midnight at the Meridian' })).toBeInTheDocument();
-    expect(screen.getAllByText('$65').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('₹65').length).toBeGreaterThan(0);
 
     await user.click(screen.getByRole('button', { name: 'Add one ticket' }));
-    expect(screen.getByText('$130')).toBeInTheDocument();
+    expect(screen.getByText('₹130')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Confirm 2 tickets/i }));
 

@@ -4,16 +4,23 @@ import {
   formatEventDate,
   formatEventTime,
   formatPrice,
+  formatRevenue,
   seatsLeftLabel,
   seatsPercent,
   toDateTimeLocal,
 } from './format';
 
 describe('display formatting', () => {
-  it('formats prices with cents only when needed', () => {
-    expect(formatPrice(65)).toBe('$65');
-    expect(formatPrice(42.5)).toBe('$42.50');
-    expect(formatPrice(0)).toBe('$0');
+  it('formats prices in rupees with Indian grouping', () => {
+    expect(formatPrice(65)).toBe('₹65');
+    expect(formatPrice(42.5)).toBe('₹42.50');
+    expect(formatPrice(0)).toBe('₹0');
+    expect(formatPrice(125000)).toBe('₹1,25,000');
+  });
+
+  it('compacts large revenue figures the way a dashboard needs', () => {
+    expect(formatRevenue(95_000)).toBe('₹95,000');
+    expect(formatRevenue(150_000)).toBe('₹1.5L');
   });
 
   it('formats the date block and event times', () => {

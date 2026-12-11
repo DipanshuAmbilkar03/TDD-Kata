@@ -5,14 +5,14 @@ import { buttonVariants } from '@/components/ui/button';
 export function NotFoundPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-center px-5 py-24 text-center sm:px-8">
-      <div className="relative border border-ink/20 bg-paper-2 px-10 py-8 shadow-lift">
+      <div className="relative rounded-[4px] border border-ink/20 bg-paper-2 px-10 py-8 shadow-lift">
         <span className="absolute -left-2.5 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border border-ink/12 bg-paper" />
         <span className="absolute -right-2.5 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border border-ink/12 bg-paper" />
-        <p className="font-mono text-[0.6rem] font-bold uppercase tracking-[0.2em] text-coral-deep">
+        <p className="font-mono text-[0.6rem] font-bold uppercase tracking-[0.2em] text-accent-deep">
           Stub 404 · Void
         </p>
         <p className="mt-4 font-display text-[6rem] font-semibold leading-none tracking-tight text-ink">
-          4<span className="text-coral">0</span>4
+          4<span className="text-accent">0</span>4
         </p>
         <div className="perforation my-5" aria-hidden="true" />
         <p className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted">

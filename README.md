@@ -227,10 +227,11 @@ user and serves the API and SPA from port 4000.
 ## Design notes
 
 The visual language borrows from letterpress ticket stubs and independent venue
-programmes: cream paper, dense ink, a single vermilion accent, hairline rules,
-and perforated edges. Fraunces carries the headlines, DM Sans keeps the reading
-quiet, and Space Mono handles references and times. The layout is deliberately
-editorial rather than dashboard-shaped, with the same voice on mobile.
+programmes: cream paper, dense ink, a single cobalt accent, hairline rules,
+and perforated edges. Newsreader carries the headlines, Public Sans keeps the
+reading quiet, and IBM Plex Mono handles references and times. The layout is
+deliberately editorial rather than dashboard-shaped, with the same voice on
+mobile.
 
 Tailwind tokens live in `client/src/styles/index.css`; reusable primitives
 (button, dialog, select, badge, and friends) sit in `client/src/components/ui`.

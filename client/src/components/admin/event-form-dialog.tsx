@@ -88,7 +88,7 @@ export function EventFormDialog({ event, open, onOpenChange }: EventFormDialogPr
           venue: '',
           category: 'concert',
           startAt: '',
-          ticketPrice: 25,
+          ticketPrice: 500,
           seatsTotal: 100,
         },
   });
@@ -144,7 +144,7 @@ export function EventFormDialog({ event, open, onOpenChange }: EventFormDialogPr
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <p className="label-caps text-coral-deep">{editing ? 'Edit event' : 'New event'}</p>
+          <p className="label-caps text-accent-deep">{editing ? 'Edit event' : 'New event'}</p>
           <DialogTitle>
             {editing ? 'Change the details' : 'Add a night to the calendar'}
           </DialogTitle>
@@ -224,7 +224,7 @@ export function EventFormDialog({ event, open, onOpenChange }: EventFormDialogPr
             </div>
 
             <div>
-              <Label htmlFor="ticketPrice">Ticket price (USD) *</Label>
+              <Label htmlFor="ticketPrice">Ticket price (INR) *</Label>
               <Input
                 id="ticketPrice"
                 type="number"
@@ -275,7 +275,7 @@ export function EventFormDialog({ event, open, onOpenChange }: EventFormDialogPr
           {serverError && (
             <p
               role="alert"
-              className="mt-4 border border-coral/35 bg-coral/5 px-4 py-2.5 text-sm text-coral-deep"
+              className="mt-4 rounded-[4px] border border-danger/35 bg-danger/5 px-4 py-2.5 text-sm text-danger-deep"
             >
               {serverError}
             </p>

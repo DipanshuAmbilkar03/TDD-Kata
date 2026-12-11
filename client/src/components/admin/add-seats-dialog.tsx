@@ -48,7 +48,7 @@ export function AddSeatsDialog({ event, open, onOpenChange }: AddSeatsDialogProp
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <p className="label-caps text-coral-deep">Capacity</p>
+          <p className="label-caps text-accent-deep">Capacity</p>
           <DialogTitle>Add more seats</DialogTitle>
           <DialogDescription>
             {event.name} currently has {event.seatsTotal} seats, with {event.seatsAvailable}{' '}
@@ -56,8 +56,8 @@ export function AddSeatsDialog({ event, open, onOpenChange }: AddSeatsDialogProp
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-center gap-4 border border-ink/15 bg-paper px-4 py-4">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-ink/15 bg-paper-2 text-moss">
+        <div className="flex items-center gap-4 rounded-[4px] border border-ink/15 bg-paper px-4 py-4">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] border border-ink/15 bg-paper-2 text-moss">
             <Armchair className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
@@ -96,7 +96,7 @@ export function AddSeatsDialog({ event, open, onOpenChange }: AddSeatsDialogProp
         {error && (
           <p
             role="alert"
-            className="mt-4 border border-coral/35 bg-coral/5 px-4 py-2.5 text-sm text-coral-deep"
+            className="mt-4 rounded-[4px] border border-danger/35 bg-danger/5 px-4 py-2.5 text-sm text-danger-deep"
           >
             {error}
           </p>

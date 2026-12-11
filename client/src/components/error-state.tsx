@@ -9,8 +9,8 @@ export function ErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <div className="border border-coral/35 bg-coral/5 px-6 py-10 text-center">
-      <p className="label-caps text-coral-deep">A small technical problem</p>
+    <div className="rounded-[4px] border border-danger/35 bg-danger/5 px-6 py-10 text-center">
+      <p className="label-caps text-danger-deep">A small technical problem</p>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-soft">{message}</p>
       {onRetry && (
         <Button variant="outline" size="sm" className="mt-5" onClick={onRetry}>

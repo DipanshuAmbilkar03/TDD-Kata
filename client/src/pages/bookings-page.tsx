@@ -8,8 +8,10 @@ import {
   bookingDate,
   categoryLabel,
   formatDateBlock,
+  formatEventTime,
   formatFullDate,
   formatPrice,
+  formatShortDate,
 } from '@/lib/format';
 import type { BookingItem } from '@/types';
 import { cn } from '@/lib/utils';
@@ -74,17 +76,17 @@ export function BookingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-5 pb-8 pt-12 sm:px-8">
-      <div className="border-b border-ink/15 pb-8">
-        <p className="label-caps text-coral-deep">Your stubs</p>
+    <div className="mx-auto max-w-5xl px-4 pb-8 pt-8 sm:px-8 sm:pt-12">
+      <div className="border-b border-ink/15 pb-6 sm:pb-8">
+        <p className="label-caps text-accent-deep">Your stubs</p>
         <div className="mt-2 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-[clamp(2.4rem,5vw,3.6rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink">
+            <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink">
               Nights you&apos;ve
               <br />
-              <span className="display-soft italic text-coral-deep">claimed.</span>
+              <span className="display-soft italic text-accent-deep">claimed.</span>
             </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+            <p className="mt-3 max-w-md text-[0.84rem] leading-relaxed text-muted sm:mt-4 sm:text-sm">
               Everything you have booked, in one place. Cancel before the doors open and the seats
               go straight back on the board.
             </p>
@@ -93,13 +95,13 @@ export function BookingsPage() {
           <dl className="flex gap-6 border-l-0 border-ink/15 sm:border-l sm:pl-6">
             <div>
               <dt className="label-caps text-muted">Upcoming</dt>
-              <dd className="mt-1 font-display text-3xl font-semibold leading-none text-ink">
+              <dd className="mt-1 font-display text-2xl font-semibold leading-none text-ink sm:text-3xl">
                 {String(upcomingCount).padStart(2, '0')}
               </dd>
             </div>
             <div>
               <dt className="label-caps text-muted">Seats held</dt>
-              <dd className="mt-1 font-display text-3xl font-semibold leading-none text-ink">
+              <dd className="mt-1 font-display text-2xl font-semibold leading-none text-ink sm:text-3xl">
                 {String(seatsHeld).padStart(2, '0')}
               </dd>
             </div>
@@ -107,30 +109,36 @@ export function BookingsPage() {
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-4">
-        <div className="grid flex-1 grid-cols-4 gap-1 sm:flex sm:flex-none">
+      <div className="mt-5 flex items-center justify-between gap-4 sm:mt-6">
+        <div className="grid flex-1 grid-cols-[0.75fr_1.2fr_0.75fr_1.3fr] gap-0.5 rounded-[4px] border border-line-strong bg-paper-2 p-1 sm:gap-1 sm:flex sm:w-fit sm:flex-none">
           {TABS.map((item) => {
             const count =
               item.value === 'all'
                 ? all.length
                 : all.filter((booking) => bookingTab(booking) === item.value).length;
+            const active = tab === item.value;
             return (
               <button
                 key={item.value}
                 type="button"
                 onClick={() => setTab(item.value)}
+                aria-pressed={active}
+                aria-label={`${item.label}, ${count} ${count === 1 ? 'stub' : 'stubs'}`}
                 className={cn(
-                  'flex shrink-0 items-center justify-center gap-1.5 border px-2 py-2 font-mono text-[0.56rem] font-bold uppercase tracking-[0.08em] transition-colors sm:gap-2 sm:px-3 sm:text-[0.6rem] sm:tracking-[0.12em]',
-                  tab === item.value
-                    ? 'border-ink bg-ink text-paper'
-                    : 'border-ink/15 text-muted hover:border-ink/40 hover:text-ink',
+                  'flex h-11 min-w-0 items-center justify-center gap-0.5 rounded-[4px] border px-0 font-mono text-[0.68rem] font-bold uppercase tracking-normal transition-all duration-200 ease-out sm:h-9 sm:gap-2 sm:px-3.5 sm:text-[0.7rem] sm:tracking-[0.1em]',
+                  active
+                    ? 'border-ink bg-ink text-paper shadow-[2px_2px_0_0_var(--color-accent)]'
+                    : 'border-transparent text-ink-soft hover:border-ink/20 hover:bg-ink/5 hover:text-ink active:scale-[0.98]',
                 )}
               >
-                {item.label}
+                <span className="truncate">
+                  <span className="sm:hidden">{item.value === 'all' ? 'All' : item.label}</span>
+                  <span className="hidden sm:inline">{item.label}</span>
+                </span>
                 <span
                   className={cn(
-                    'hidden h-4 min-w-4 items-center justify-center px-1 text-[0.55rem] sm:flex',
-                    tab === item.value ? 'bg-paper/15 text-paper' : 'bg-ink/8 text-muted',
+                    'flex h-4 min-w-4 shrink-0 items-center justify-center rounded-[4px] px-0.5 text-[0.55rem] leading-none',
+                    active ? 'bg-paper/15 text-paper' : 'bg-ink/8 text-ink-soft',
                   )}
                 >
                   {count}
@@ -142,13 +150,13 @@ export function BookingsPage() {
 
         <Link
           to="/"
-          className="hidden shrink-0 font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em] text-muted underline decoration-coral decoration-2 underline-offset-4 transition-colors hover:text-ink sm:block"
+          className="hidden shrink-0 font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em] text-muted underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-ink sm:block"
         >
           Find another night
         </Link>
       </div>
 
-      <div className="mt-6 space-y-5">
+      <div className="mt-5 space-y-4 sm:mt-6 sm:space-y-5">
         {bookings.isPending ? (
           <PageLoader label="Finding your stubs" />
         ) : bookings.isError ? (
@@ -231,62 +239,74 @@ function BookingStub({ booking, onCancel }: { booking: BookingItem; onCancel: ()
   const date = formatDateBlock(booking.event.startAt);
   const cancelled = booking.status === 'cancelled';
   const past = booking.event.hasStarted;
+  const openStub = booking.canCancel;
+  const mutedLabel = openStub ? 'text-accent-deep' : 'text-muted';
+  const strongValue = 'text-ink';
+  const totalValue = openStub ? 'text-accent-deep' : 'text-ink';
 
   return (
     <article
       className={cn(
-        'relative grid border bg-paper-2 md:grid-cols-[1fr_17rem]',
-        cancelled ? 'border-ink/12' : 'border-ink/20',
+        'relative grid rounded-[4px] bg-paper-2 md:grid-cols-[1fr_18.5rem]',
+        cancelled ? 'border border-ink/25' : 'border border-ink/40',
       )}
     >
       <span
         aria-hidden="true"
-        className="absolute -left-2.5 top-1/2 hidden h-5 w-5 -translate-y-1/2 rounded-full border border-ink/12 bg-paper md:block"
+        className="absolute -left-2.5 top-1/2 hidden h-5 w-5 -translate-y-1/2 rounded-full border border-ink/15 bg-paper md:block"
       />
 
-      <div className={cn('flex gap-5 p-5 sm:p-6', cancelled && 'opacity-65')}>
-        <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center border border-ink/15 bg-paper">
-          <span className="font-mono text-[0.58rem] font-bold uppercase tracking-[0.18em] text-coral-deep">
+      <div
+        className={cn(
+          'flex gap-3.5 p-4 sm:gap-5 sm:p-6 md:items-center',
+          cancelled && 'opacity-80',
+        )}
+      >
+        <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-[4px] border border-ink/15 bg-paper sm:h-16 sm:w-16">
+          <span className="font-mono text-[0.5rem] font-bold uppercase tracking-[0.18em] text-accent-deep sm:text-[0.58rem]">
             {date.month}
           </span>
-          <span className="mt-0.5 font-display text-3xl font-semibold leading-none text-ink">
+          <span className="mt-0.5 font-display text-2xl font-semibold leading-none text-ink sm:text-3xl">
             {date.day}
           </span>
         </div>
 
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <Badge variant={cancelled ? 'cancelled' : past ? 'outline' : 'confirmed'}>
               {cancelled ? 'Cancelled' : past ? 'Past' : 'Confirmed'}
             </Badge>
-            <span className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-muted">
+            <span className="truncate font-mono text-[0.55rem] uppercase tracking-[0.12em] text-muted sm:text-[0.56rem] sm:tracking-[0.14em]">
               {categoryLabel(booking.event.category)} · {booking.event.eventCode}
             </span>
           </div>
 
           <h2
             className={cn(
-              'mt-2 font-display text-[1.45rem] font-semibold leading-tight',
+              'mt-1.5 font-display text-[1.2rem] font-semibold leading-tight sm:mt-2 sm:text-[1.45rem]',
               cancelled
-                ? 'text-ink-soft line-through decoration-coral/50 decoration-2'
+                ? 'text-ink-soft line-through decoration-danger/50 decoration-2'
                 : 'text-ink',
             )}
           >
             {booking.event.name}
           </h2>
 
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.78rem] text-muted">
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[0.72rem] text-muted sm:gap-x-4 sm:text-[0.78rem]">
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-              {formatFullDate(booking.event.startAt)}
+              <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="sm:hidden">
+                {formatShortDate(booking.event.startAt)} · {formatEventTime(booking.event.startAt)}
+              </span>
+              <span className="hidden sm:inline">{formatFullDate(booking.event.startAt)}</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {booking.event.venue}
             </span>
           </div>
 
-          <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-muted/75">
+          <p className="mt-2 hidden items-center gap-1.5 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-muted sm:inline-flex">
             <Clock className="h-3 w-3" aria-hidden="true" />
             Booked {bookingDate(booking.bookedAt)}
             {booking.cancelledAt && ` · Cancelled ${bookingDate(booking.cancelledAt)}`}
@@ -294,41 +314,111 @@ function BookingStub({ booking, onCancel }: { booking: BookingItem; onCancel: ()
         </div>
       </div>
 
-      <div className="relative flex flex-col justify-between gap-4 border-t border-dashed border-ink/25 bg-paper px-5 py-4 md:justify-center md:border-l md:border-t-0 md:py-5">
+      <div
+        className={cn(
+          'relative flex items-center justify-between gap-3 rounded-b-[4px] border-t px-4 py-3 md:flex-col md:items-stretch md:justify-center md:gap-3 md:rounded-b-none md:rounded-r-[4px] md:border-l md:border-t-0 md:px-5 md:py-4',
+          openStub
+            ? 'border-dashed border-accent/30 bg-accent-soft text-ink'
+            : 'border-dashed border-ink/25 bg-paper text-ink',
+        )}
+      >
         <span
           aria-hidden="true"
-          className="absolute -top-2.5 left-1/2 h-5 w-5 -translate-x-1/2 rounded-full border border-ink/12 bg-paper md:-top-2.5"
+          className="absolute -top-2.5 left-1/2 h-5 w-5 -translate-x-1/2 rounded-full border border-ink/20 bg-paper md:-left-2.5 md:top-1/2 md:translate-x-0 md:-translate-y-1/2"
         />
 
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="label-caps text-muted">Reference</p>
-            <p className="mt-1 whitespace-nowrap font-mono text-[0.68rem] font-bold tracking-[0.04em] text-ink">
+        <div className="min-w-0 flex-1 md:hidden">
+          <p className={cn('label-caps', mutedLabel)}>Reference</p>
+          <p
+            className={cn(
+              'mt-1 truncate font-mono text-[0.8rem] font-bold tracking-[0.03em]',
+              strongValue,
+            )}
+          >
+            {booking.reference}
+          </p>
+          <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 font-mono text-[0.72rem] uppercase tracking-[0.06em]">
+            <span className={mutedLabel}>
+              {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
+            </span>
+            <span aria-hidden="true" className="text-ink/25">
+              ·
+            </span>
+            <span
+              className={cn(
+                'font-display text-lg font-semibold normal-case tracking-normal',
+                totalValue,
+              )}
+            >
+              {formatPrice(booking.totalPrice)}
+            </span>
+            <span className="sr-only"> total</span>
+          </p>
+        </div>
+
+        <div className="hidden min-w-0 flex-1 md:flex md:flex-col">
+          <div className="min-w-0">
+            <p className={cn('label-caps', mutedLabel)}>Reference</p>
+            <p
+              className={cn(
+                'mt-1 truncate font-mono text-[0.85rem] font-bold tracking-[0.03em]',
+                strongValue,
+              )}
+            >
               {booking.reference}
             </p>
           </div>
-          <div className="flex gap-6">
+
+          <div
+            className={cn(
+              'mt-3.5 grid grid-cols-2 gap-4 border-t pt-3',
+              openStub ? 'border-accent/25' : 'border-ink/15',
+            )}
+          >
             <div>
-              <p className="label-caps text-muted">Tickets</p>
-              <p className="mt-1 font-mono text-[0.68rem] font-bold text-ink">{booking.tickets}</p>
+              <p className={cn('label-caps', mutedLabel)}>Tickets</p>
+              <p
+                className={cn('mt-1 font-display text-2xl font-semibold leading-none', strongValue)}
+              >
+                {booking.tickets}
+              </p>
             </div>
-            <div>
-              <p className="label-caps text-muted">Total</p>
-              <p className="mt-1 font-mono text-[0.68rem] font-bold text-ink">
+            <div className="text-right">
+              <p className={cn('label-caps', mutedLabel)}>Total</p>
+              <p
+                className={cn(
+                  'mt-1 whitespace-nowrap font-display text-[1.65rem] font-semibold leading-none',
+                  totalValue,
+                )}
+              >
                 {formatPrice(booking.totalPrice)}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="shrink-0">
+        <div className="shrink-0 md:w-full">
           {booking.canCancel ? (
-            <Button variant="outline" size="sm" className="w-full" onClick={onCancel}>
-              Cancel booking
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-11 px-3 md:h-8 md:w-full md:px-3"
+              onClick={onCancel}
+            >
+              <span className="md:hidden">Cancel</span>
+              <span className="hidden md:inline">Cancel booking</span>
             </Button>
           ) : (
-            <p className="font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.1em] text-muted/70">
-              {cancelled ? 'Booking closed' : past ? 'Event has passed' : 'Cancellation closed'}
+            <p
+              className={cn(
+                'font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.1em] md:text-[0.6rem]',
+                'text-muted',
+              )}
+            >
+              <span className="md:hidden">Closed</span>
+              <span className="hidden md:inline">
+                {cancelled ? 'Booking closed' : past ? 'Event has passed' : 'Cancellation closed'}
+              </span>
             </p>
           )}
         </div>

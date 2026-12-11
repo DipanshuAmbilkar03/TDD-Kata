@@ -10,8 +10,8 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, message, action, icon }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center border border-dashed border-ink/25 bg-paper-2/60 px-6 py-16 text-center">
-      <span className="flex h-12 w-12 items-center justify-center border border-ink/15 bg-paper text-muted">
+    <div className="flex flex-col items-center justify-center rounded-[4px] border border-dashed border-ink/25 bg-paper-2/60 px-6 py-16 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-[4px] border border-ink/15 bg-paper text-muted">
         {icon ?? <SearchX className="h-5 w-5" aria-hidden="true" />}
       </span>
       <h3 className="mt-4 font-display text-2xl font-semibold text-ink">{title}</h3>

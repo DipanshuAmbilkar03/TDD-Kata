@@ -73,7 +73,7 @@ export function LoginPage() {
         <>
           The seat is
           <br />
-          <span className="display-soft italic text-coral-deep">still warm.</span>
+          <span className="display-soft italic text-accent-deep">still warm.</span>
         </>
       }
       intro="Sign in to book, add seats, or let a booking go. Your stubs are kept in one place."
@@ -83,7 +83,7 @@ export function LoginPage() {
           <Link
             to="/register"
             state={location.state}
-            className="font-semibold text-ink underline decoration-coral decoration-2 underline-offset-4 hover:text-coral-deep"
+            className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-deep"
           >
             Create an account
           </Link>
@@ -135,7 +135,7 @@ export function LoginPage() {
         {serverError && (
           <p
             role="alert"
-            className="border border-coral/35 bg-coral/5 px-4 py-2.5 text-sm text-coral-deep"
+            className="rounded-[4px] border border-danger/35 bg-danger/5 px-4 py-2.5 text-sm text-danger-deep"
           >
             {serverError}
           </p>
@@ -152,7 +152,7 @@ export function LoginPage() {
           {form.formState.isSubmitting ? 'Signing in…' : 'Sign in'}
         </Button>
 
-        <p className="text-center font-mono text-[0.58rem] uppercase tracking-[0.12em] text-muted/80">
+        <p className="text-center font-mono text-[0.58rem] uppercase tracking-[0.12em] text-muted">
           Sessions last seven days · Secure, HttpOnly cookie
         </p>
       </form>

@@ -33,20 +33,20 @@ export function AuthLayout({ eyebrow, title, intro, children, footer }: AuthLayo
         </div>
 
         <div className="relative z-10 max-w-md">
-          <p className="flex items-center gap-2.5 font-mono text-[0.6rem] font-bold uppercase tracking-[0.2em] text-coral">
+          <p className="flex items-center gap-2.5 font-mono text-[0.6rem] font-bold uppercase tracking-[0.2em] text-accent-bright">
             <Asterisk className="h-3.5 w-3.5" aria-hidden="true" />A small promise
           </p>
           <p className="mt-5 font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.03em]">
             A good night out starts with a simple{' '}
-            <span className="display-soft italic text-coral">yes.</span>
+            <span className="display-soft italic text-accent-bright">yes.</span>
           </p>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/60">
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/65">
             No queues, no printing, no forty-minute checkout. Just pick a night, take a seat, and
             show up.
           </p>
 
-          <div className="mt-9 max-w-xs border border-paper/15 bg-paper/5">
-            <div className="flex items-center justify-between border-b border-dashed border-paper/20 px-5 py-3 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-paper/45">
+          <div className="mt-9 max-w-xs overflow-hidden rounded-[4px] border border-paper/15 bg-paper/5">
+            <div className="flex items-center justify-between border-b border-dashed border-paper/20 px-5 py-3 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-paper/60">
               <span>Admit one</span>
               <span>Est. 2026</span>
             </div>
@@ -54,7 +54,7 @@ export function AuthLayout({ eyebrow, title, intro, children, footer }: AuthLayo
               <p className="font-display text-2xl font-semibold leading-tight text-paper">
                 One very good evening.
               </p>
-              <p className="mt-2 font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.14em] text-paper/45">
+              <p className="mt-2 font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.14em] text-paper/60">
                 Venue · To be decided
                 <br />
                 Seat · Wherever the night takes you
@@ -63,7 +63,7 @@ export function AuthLayout({ eyebrow, title, intro, children, footer }: AuthLayo
           </div>
         </div>
 
-        <p className="relative z-10 max-w-xs font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.16em] text-paper/30">
+        <p className="relative z-10 max-w-xs font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.16em] text-paper/55">
           No algorithms were consulted in the making of this calendar.
         </p>
       </aside>
@@ -84,7 +84,7 @@ export function AuthLayout({ eyebrow, title, intro, children, footer }: AuthLayo
 
         <div className="flex flex-1 items-center justify-center px-5 pb-12 pt-4 sm:px-10">
           <div className="w-full max-w-md animate-rise">
-            <p className="label-caps text-coral-deep">{eyebrow}</p>
+            <p className="label-caps text-accent-deep">{eyebrow}</p>
             <h1 className="mt-3 text-[2.7rem] font-semibold leading-[0.98] tracking-[-0.035em] text-ink">
               {title}
             </h1>

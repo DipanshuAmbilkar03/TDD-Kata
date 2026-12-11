@@ -90,7 +90,7 @@ export function AdminPage() {
     <div className="mx-auto max-w-6xl px-5 pb-8 pt-12 sm:px-8">
       <div className="flex flex-col gap-6 border-b border-ink/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="label-caps text-coral-deep">The back office</p>
+          <p className="label-caps text-accent-deep">The back office</p>
           <h1 className="mt-2 text-[clamp(2.4rem,5vw,3.6rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink">
             Mind the shop.
           </h1>
@@ -112,7 +112,7 @@ export function AdminPage() {
         </Button>
       </div>
 
-      <div className="mt-8 grid border border-ink/20 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid overflow-hidden rounded-[4px] border border-ink/20 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           icon={<CalendarDays className="h-4 w-4" aria-hidden="true" />}
           label="Upcoming events"
@@ -144,7 +144,7 @@ export function AdminPage() {
         />
       </div>
 
-      <div className="mt-8 flex flex-col gap-3 border border-ink/20 bg-paper-2 p-3 sm:flex-row sm:items-center sm:p-4">
+      <div className="mt-8 flex flex-col gap-3 rounded-[4px] border border-ink/20 bg-paper-2 p-3 sm:flex-row sm:items-center sm:p-4">
         <div className="relative min-w-0 flex-1">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
@@ -159,7 +159,7 @@ export function AdminPage() {
             }}
             placeholder="Find an event by name, code, or venue…"
             aria-label="Search the event catalogue"
-            className="h-11 border-ink/20 bg-paper pl-10 pr-9"
+            className="h-11 bg-paper pl-10 pr-9"
           />
           {query && (
             <button
@@ -179,7 +179,7 @@ export function AdminPage() {
             setPage(1);
           }}
           aria-label="Filter by category"
-          className="h-11 border-ink/20 bg-paper sm:w-48"
+          className="h-11 bg-paper sm:w-48"
         >
           <option value="all">All categories</option>
           {CATEGORIES.map((item) => (
@@ -197,7 +197,10 @@ export function AdminPage() {
         {events.isPending ? (
           <div className="space-y-2">
             {Array.from({ length: 5 }).map((_, index) => (
-              <div key={index} className="h-20 animate-pulse border border-ink/10 bg-ink/4" />
+              <div
+                key={index}
+                className="h-20 animate-pulse rounded-[4px] border border-ink/10 bg-ink/4"
+              />
             ))}
           </div>
         ) : events.isError ? (
@@ -230,7 +233,7 @@ export function AdminPage() {
             }
           />
         ) : (
-          <div className="border border-ink/20 bg-paper-2">
+          <div className="overflow-hidden rounded-[4px] border border-ink/20 bg-paper-2">
             <div className="hidden grid-cols-[minmax(0,2.4fr)_0.8fr_0.7fr_1fr_0.9fr_2.5rem] items-center gap-4 border-b border-ink/15 bg-paper px-5 py-3 lg:grid">
               {['Event', 'Date', 'Price', 'Seats', 'Status', ''].map((heading, index) => (
                 <span
@@ -286,9 +289,9 @@ export function AdminPage() {
         </div>
       )}
 
-      <div className="mt-10 flex flex-col items-start justify-between gap-4 border border-ink/15 bg-paper-2 px-5 py-5 sm:flex-row sm:items-center">
+      <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[4px] border border-ink/15 bg-paper-2 px-5 py-5 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center border border-ink/15 bg-paper text-moss">
+          <span className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-ink/15 bg-paper text-moss">
             <Armchair className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
@@ -298,7 +301,7 @@ export function AdminPage() {
         </div>
         <Link
           to="/bookings"
-          className="font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em] text-muted underline decoration-coral decoration-2 underline-offset-4 transition-colors hover:text-ink"
+          className="font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em] text-muted underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-ink"
         >
           Open my bookings
         </Link>
@@ -384,8 +387,8 @@ function StatCard({
       )}
     >
       <div className="flex items-center justify-between">
-        <p className={cn('label-caps', accent ? 'text-paper/55' : 'text-muted')}>{label}</p>
-        <span className={accent ? 'text-coral' : 'text-muted/70'}>{icon}</span>
+        <p className={cn('label-caps', accent ? 'text-paper/65' : 'text-muted')}>{label}</p>
+        <span className={accent ? 'text-accent-bright' : 'text-muted'}>{icon}</span>
       </div>
       <p
         className={cn(
@@ -395,7 +398,7 @@ function StatCard({
       >
         {value}
       </p>
-      <p className={cn('mt-1.5 text-[0.68rem]', accent ? 'text-paper/45' : 'text-muted')}>{hint}</p>
+      <p className={cn('mt-1.5 text-[0.68rem]', accent ? 'text-paper/65' : 'text-muted')}>{hint}</p>
     </div>
   );
 }
@@ -453,7 +456,7 @@ function EventRow({
           </div>
           <div className="mt-1.5 h-1 w-full bg-ink/10" aria-hidden="true">
             <div
-              className={cn('h-full', soldOut ? 'bg-coral' : 'bg-moss')}
+              className={cn('h-full', soldOut ? 'bg-danger' : 'bg-moss')}
               style={{ width: `${seatsPercent(event.seatsAvailable, event.seatsTotal)}%` }}
             />
           </div>
@@ -469,7 +472,7 @@ function EventRow({
       <div className="flex justify-end">
         <DropdownMenu>
           <DropdownMenuTrigger
-            className="flex h-8 w-8 items-center justify-center border border-ink/15 text-muted transition-colors hover:border-ink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+            className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-ink/15 text-muted transition-colors hover:border-ink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             aria-label={`Actions for ${event.name}`}
           >
             <MoreHorizontal className="h-4 w-4" />
@@ -486,7 +489,7 @@ function EventRow({
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onSelect={onDelete}
-              className="text-coral-deep focus:bg-coral-deep focus:text-white"
+              className="text-danger-deep focus:bg-danger-deep focus:text-white"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               Delete event

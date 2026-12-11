@@ -31,12 +31,12 @@ export const AlertDialogContent = React.forwardRef<
     <AlertDialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 border border-ink/20 bg-paper-2 p-6 shadow-[8px_8px_0_0_rgba(21,19,15,0.14)] focus:outline-none data-[state=open]:animate-[dialog-in_180ms_ease-out] sm:p-8',
+        'fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[4px] border border-ink/20 bg-paper-2 p-6 shadow-[8px_8px_0_0_rgba(21,19,15,0.14)] focus:outline-none data-[state=open]:animate-[dialog-in_180ms_ease-out] sm:p-8',
         className,
       )}
       {...props}
     >
-      <div className="mb-4 flex h-10 w-10 items-center justify-center border border-coral/30 bg-coral/10 text-coral-deep">
+      <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-[4px] border border-danger/30 bg-danger/10 text-danger-deep">
         <AlertTriangle className="h-5 w-5" aria-hidden="true" />
       </div>
       {children}

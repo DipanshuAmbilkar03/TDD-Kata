@@ -41,19 +41,19 @@ export function formatDateBlock(value: string): { month: string; day: string } {
 }
 
 export function formatPrice(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'INR',
     minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(amount);
 }
 
 export function formatRevenue(amount: number): string {
-  if (amount >= 10_000) {
-    return new Intl.NumberFormat('en-US', {
+  if (amount >= 100_000) {
+    return new Intl.NumberFormat('en-IN', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'INR',
       notation: 'compact',
       maximumFractionDigits: 1,
     }).format(amount);

@@ -50,12 +50,12 @@ function PasswordRule({ met, children }: { met: boolean; children: string }) {
     <li
       className={cn(
         'flex items-center gap-1.5 text-[0.68rem] transition-colors',
-        met ? 'text-moss' : 'text-muted/80',
+        met ? 'text-moss' : 'text-muted',
       )}
     >
       <span
         className={cn(
-          'flex h-3.5 w-3.5 items-center justify-center border',
+          'flex h-3.5 w-3.5 items-center justify-center rounded-[4px] border',
           met ? 'border-moss bg-moss text-paper' : 'border-ink/20',
         )}
         aria-hidden="true"
@@ -117,7 +117,7 @@ export function RegisterPage() {
         <>
           Start with one
           <br />
-          <span className="display-soft italic text-coral-deep">good night.</span>
+          <span className="display-soft italic text-accent-deep">good night.</span>
         </>
       }
       intro="An account takes a minute. After that, booking is two clicks and your tickets live in one tidy place."
@@ -127,7 +127,7 @@ export function RegisterPage() {
           <Link
             to="/login"
             state={location.state}
-            className="font-semibold text-ink underline decoration-coral decoration-2 underline-offset-4 hover:text-coral-deep"
+            className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-deep"
           >
             Sign in
           </Link>
@@ -209,7 +209,7 @@ export function RegisterPage() {
         {serverError && (
           <p
             role="alert"
-            className="border border-coral/35 bg-coral/5 px-4 py-2.5 text-sm text-coral-deep"
+            className="rounded-[4px] border border-danger/35 bg-danger/5 px-4 py-2.5 text-sm text-danger-deep"
           >
             {serverError}
           </p>
@@ -226,7 +226,7 @@ export function RegisterPage() {
           {form.formState.isSubmitting ? 'Making your account…' : 'Create my account'}
         </Button>
 
-        <p className="text-center text-[0.68rem] leading-relaxed text-muted/80">
+        <p className="text-center text-[0.68rem] leading-relaxed text-muted">
           No newsletters unless you ask. No data sold. Just the calendar.
         </p>
       </form>

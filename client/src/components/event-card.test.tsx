@@ -27,7 +27,7 @@ describe('EventCard', () => {
 
     expect(screen.getByRole('heading', { name: 'A Night of Low Light' })).toBeInTheDocument();
     expect(screen.getByText('The Attic')).toBeInTheDocument();
-    expect(screen.getByText('$42.50')).toBeInTheDocument();
+    expect(screen.getByText('₹42.50')).toBeInTheDocument();
     expect(screen.getByText('40 open')).toBeInTheDocument();
     expect(screen.getByText('TST-101')).toBeInTheDocument();
   });
@@ -38,7 +38,7 @@ describe('EventCard', () => {
     render(<EventCard event={event} onSelect={onSelect} />);
 
     await user.click(screen.getByRole('button', { name: /A Night of Low Light at The Attic/i }));
-    expect(onSelect).toHaveBeenCalledWith(event);
+    expect(onSelect).toHaveBeenCalledWith(event, expect.any(HTMLButtonElement));
   });
 
   it('marks sold-out events without hiding the details', () => {

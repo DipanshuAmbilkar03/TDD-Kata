@@ -1,8 +1,8 @@
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
-import '@fontsource-variable/dm-sans/index.css';
-import '@fontsource/space-mono/400.css';
-import '@fontsource/space-mono/700.css';
+import '@fontsource-variable/newsreader/standard.css';
+import '@fontsource-variable/newsreader/standard-italic.css';
+import '@fontsource-variable/public-sans/index.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/700.css';
 import './styles/index.css';
 
 import { StrictMode } from 'react';
@@ -37,10 +37,10 @@ createRoot(document.getElementById('root') as HTMLElement).render(
                 background: '#17140f',
                 color: '#f2ece0',
                 border: '1px solid rgba(242,236,224,0.18)',
-                borderRadius: '0',
-                fontFamily: '"DM Sans Variable", sans-serif',
+                borderRadius: '4px',
+                fontFamily: '"Public Sans Variable", sans-serif',
                 fontSize: '0.85rem',
-                boxShadow: '5px 5px 0 0 rgba(223,74,46,0.9)',
+                boxShadow: '5px 5px 0 0 var(--color-accent)',
               },
             }}
           />

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowDown,
@@ -24,9 +24,9 @@ import { ErrorState } from '@/components/error-state';
 
 const PRICE_RANGES: { value: string; label: string; min?: number; max?: number }[] = [
   { value: 'any', label: 'Any price' },
-  { value: 'under-40', label: 'Under $40', max: 40 },
-  { value: '40-80', label: '$40 – $80', min: 40, max: 80 },
-  { value: 'over-80', label: '$80 and up', min: 80 },
+  { value: 'under-500', label: 'Under ₹500', max: 500 },
+  { value: '500-1500', label: '₹500 – ₹1,500', min: 500, max: 1500 },
+  { value: 'over-1500', label: '₹1,500 and up', min: 1500 },
 ];
 
 function isCategory(value: string | null): value is Category {
@@ -46,6 +46,7 @@ export function EventsPage() {
   const [page, setPage] = useState(1);
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [bookingOpen, setBookingOpen] = useState(false);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const debouncedQuery = useDebouncedValue(query.trim(), 350);
   const priceRange = PRICE_RANGES.find((range) => range.value === price) ?? PRICE_RANGES[0]!;
@@ -79,7 +80,8 @@ export function EventsPage() {
     setSearchParams(params, { replace: true });
   }
 
-  function openBooking(event: EventItem) {
+  function openBooking(event: EventItem, trigger?: HTMLButtonElement) {
+    lastTriggerRef.current = trigger ?? null;
     setSelectedEvent(event);
     setBookingOpen(true);
   }
@@ -104,14 +106,14 @@ export function EventsPage() {
 
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-8 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-8">
           <div className="animate-rise">
-            <p className="flex items-center gap-2.5 font-mono text-[0.63rem] font-bold uppercase tracking-[0.2em] text-coral-deep">
-              <span className="inline-block h-px w-8 bg-coral-deep" aria-hidden="true" />
+            <p className="flex items-center gap-2.5 font-mono text-[0.63rem] font-bold uppercase tracking-[0.2em] text-accent-deep">
+              <span className="inline-block h-px w-8 bg-accent-deep" aria-hidden="true" />
               The independent night out
             </p>
             <h1 className="mt-5 text-[clamp(3.1rem,7.2vw,5.4rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-ink">
               Pick a night.
               <br />
-              <span className="display-soft italic text-coral-deep">Take a seat.</span>
+              <span className="display-soft italic text-accent-deep">Take a seat.</span>
             </h1>
             <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-muted">
               Concerts in the round, talks in the loft, the last set at midnight. A hand-picked
@@ -121,7 +123,7 @@ export function EventsPage() {
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a href="#calendar" className="inline-flex">
-                <span className="inline-flex h-12 items-center justify-center gap-2 border border-ink bg-ink px-6 text-sm font-semibold text-paper shadow-[3px_3px_0_0_var(--color-coral)] transition-all hover:-translate-y-0.5 hover:shadow-[4px_5px_0_0_var(--color-coral)]">
+                <span className="inline-flex h-12 items-center justify-center gap-2 rounded-[4px] border border-ink bg-ink px-6 text-sm font-semibold text-paper shadow-[3px_3px_0_0_var(--color-accent)] transition-all hover:-translate-y-0.5 hover:shadow-[4px_5px_0_0_var(--color-accent)]">
                   Browse the calendar
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -137,19 +139,19 @@ export function EventsPage() {
           <div className="relative mx-auto w-full max-w-sm animate-rise [animation-delay:120ms] lg:mr-2">
             <div
               aria-hidden="true"
-              className="absolute -left-4 top-5 h-full w-full -rotate-3 border border-ink/25 bg-saffron/70"
+              className="absolute -left-4 top-5 h-full w-full -rotate-3 rounded-[4px] border border-ink/25 bg-moss-soft"
             />
             <div
               aria-hidden="true"
-              className="absolute -right-3 top-2 h-full w-full rotate-2 border border-ink/25 bg-coral/20"
+              className="absolute -right-3 top-2 h-full w-full rotate-2 rounded-[4px] border border-ink/25 bg-accent/20"
             />
 
-            <div className="relative -rotate-1 border border-ink bg-paper-2 shadow-lift">
-              <div className="flex items-center justify-between bg-ink px-5 py-3 text-paper">
+            <div className="relative -rotate-1 rounded-[4px] border border-ink bg-paper-2 shadow-lift">
+              <div className="flex items-center justify-between rounded-t-[4px] bg-ink px-5 py-3 text-paper">
                 <span className="font-mono text-[0.58rem] font-bold uppercase tracking-[0.22em]">
                   Admit One · Season 2026
                 </span>
-                <Asterisk className="h-4 w-4 text-coral" aria-hidden="true" />
+                <Asterisk className="h-4 w-4 text-accent-bright" aria-hidden="true" />
               </div>
 
               <div className="px-6 pb-5 pt-6">
@@ -175,7 +177,7 @@ export function EventsPage() {
                   </div>
                   <div>
                     <p className="label-caps text-muted">Fees</p>
-                    <p className="mt-1 text-sm font-semibold text-coral-deep">None. Ever.</p>
+                    <p className="mt-1 text-sm font-semibold text-accent-deep">None. Ever.</p>
                   </div>
                 </div>
               </div>
@@ -197,7 +199,7 @@ export function EventsPage() {
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-3 flex h-20 w-20 rotate-6 items-center justify-center rounded-full border-2 border-coral bg-paper font-mono text-[0.56rem] font-bold uppercase leading-tight tracking-[0.1em] text-coral-deep shadow-lift-sm sm:-right-5">
+            <div className="absolute -bottom-5 -right-3 flex h-20 w-20 rotate-6 items-center justify-center rounded-full border-2 border-accent bg-paper font-mono text-[0.56rem] font-bold uppercase leading-tight tracking-[0.1em] text-accent-deep shadow-lift-sm sm:-right-5">
               <span className="text-center">
                 No
                 <br />
@@ -221,12 +223,12 @@ export function EventsPage() {
               {CATEGORIES.map((item) => (
                 <span key={item} className="flex items-center gap-8">
                   {CATEGORY_LABELS[item]}
-                  <Asterisk className="h-3 w-3 text-coral" aria-hidden="true" />
+                  <Asterisk className="h-3 w-3 text-accent-bright" aria-hidden="true" />
                 </span>
               ))}
               <span className="flex items-center gap-8">
                 Book direct
-                <Asterisk className="h-3 w-3 text-coral" aria-hidden="true" />
+                <Asterisk className="h-3 w-3 text-accent" aria-hidden="true" />
               </span>
             </div>
           ))}
@@ -236,7 +238,7 @@ export function EventsPage() {
       <section id="calendar" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-4 pt-14 sm:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="label-caps text-coral-deep">The calendar</p>
+            <p className="label-caps text-accent-deep">The calendar</p>
             <h2 className="mt-2 text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">
               Now booking
             </h2>
@@ -249,7 +251,7 @@ export function EventsPage() {
           </p>
         </div>
 
-        <div className="mt-8 border border-ink/20 bg-paper-2 p-3 sm:p-4">
+        <div className="mt-8 rounded-[4px] border border-ink/20 bg-paper-2 p-3 sm:p-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="relative min-w-0 flex-1">
               <Search
@@ -265,7 +267,7 @@ export function EventsPage() {
                 }}
                 placeholder="Search a show, a venue, a mood…"
                 aria-label="Search events"
-                className="h-11 border-ink/20 bg-paper pl-10 pr-9"
+                className="h-11 bg-paper pl-10 pr-9"
               />
               {query && (
                 <button
@@ -287,7 +289,7 @@ export function EventsPage() {
                   setPage(1);
                 }}
                 aria-label="Filter by price"
-                className="h-11 border-ink/20 bg-paper sm:w-40"
+                className="h-11 bg-paper sm:w-40"
               >
                 {PRICE_RANGES.map((range) => (
                   <option key={range.value} value={range.value}>
@@ -302,7 +304,7 @@ export function EventsPage() {
                   setPage(1);
                 }}
                 aria-label="Sort events"
-                className="h-11 border-ink/20 bg-paper sm:w-44"
+                className="h-11 bg-paper sm:w-44"
               >
                 <option value="date_asc">Soonest first</option>
                 <option value="date_desc">Furthest out</option>
@@ -319,7 +321,7 @@ export function EventsPage() {
               onClick={() => chooseCategory('all')}
               aria-pressed={category === 'all'}
               className={cn(
-                'shrink-0 border px-3 py-1.5 font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em] transition-colors',
+                'shrink-0 rounded-[4px] border px-3 py-1.5 font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em] transition-colors',
                 category === 'all'
                   ? 'border-ink bg-ink text-paper'
                   : 'border-ink/15 bg-transparent text-muted hover:border-ink/40 hover:text-ink',
@@ -334,7 +336,7 @@ export function EventsPage() {
                 onClick={() => chooseCategory(item)}
                 aria-pressed={category === item}
                 className={cn(
-                  'shrink-0 border px-3 py-1.5 font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em] transition-colors',
+                  'shrink-0 rounded-[4px] border px-3 py-1.5 font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em] transition-colors',
                   category === item
                     ? 'border-ink bg-ink text-paper'
                     : 'border-ink/15 bg-transparent text-muted hover:border-ink/40 hover:text-ink',
@@ -413,7 +415,7 @@ export function EventsPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pt-16 sm:px-8">
-        <div className="grid border border-ink/20 md:grid-cols-3">
+        <div className="grid overflow-hidden rounded-[4px] border border-ink/20 md:grid-cols-3">
           {[
             {
               number: '01',
@@ -438,7 +440,7 @@ export function EventsPage() {
                 index > 0 && 'border-t border-ink/20 md:border-l md:border-t-0',
               )}
             >
-              <span className="font-mono text-[0.6rem] font-bold tracking-[0.16em] text-coral-deep">
+              <span className="font-mono text-[0.6rem] font-bold tracking-[0.16em] text-accent-deep">
                 {item.number}
               </span>
               <h3 className="mt-3 font-display text-xl font-semibold text-ink">{item.title}</h3>
@@ -447,9 +449,9 @@ export function EventsPage() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 bg-moss px-6 py-8 text-paper sm:flex-row sm:items-center sm:px-8">
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[4px] bg-moss px-6 py-8 text-paper sm:flex-row sm:items-center sm:px-8">
           <div>
-            <p className="font-mono text-[0.6rem] font-bold uppercase tracking-[0.18em] text-paper/50">
+            <p className="font-mono text-[0.6rem] font-bold uppercase tracking-[0.18em] text-paper/70">
               For the chronically curious
             </p>
             <p className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
@@ -458,7 +460,7 @@ export function EventsPage() {
           </div>
           <Link
             to="/register"
-            className="inline-flex h-11 shrink-0 items-center gap-2 border border-paper/30 bg-paper px-5 text-sm font-semibold text-ink transition-colors hover:bg-coral hover:text-white"
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-[4px] border border-paper/30 bg-paper px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent hover:text-white"
           >
             <Ticket className="h-4 w-4" aria-hidden="true" />
             Get a ticket
@@ -472,6 +474,7 @@ export function EventsPage() {
         event={selectedEvent}
         open={bookingOpen}
         onOpenChange={setBookingOpen}
+        returnFocusRef={lastTriggerRef}
       />
     </>
   );
