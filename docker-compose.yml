@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: admitone-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admitone
+      POSTGRES_PASSWORD: admitone_local_dev_9f2c
+      POSTGRES_DB: event_ticket
+    ports:
+      - '55432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U admitone -d event_ticket']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
