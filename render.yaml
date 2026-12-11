@@ -1,0 +1,45 @@
+# Render blueprint for a single web service plus managed PostgreSQL.
+# The service builds both workspaces, then runs migrations and the idempotent
+# seed before starting the API. APP_ORIGIN falls back to RENDER_EXTERNAL_URL.
+services:
+  - type: web
+    name: admit-one
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:deploy
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: admit-one-db
+          property: connectionString
+      - key: DATABASE_SSL
+        value: 'false'
+      - key: TRUST_PROXY
+        value: '1'
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: ADMIN_NAME
+        value: House Admin
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO
+        value: 'true'
+
+databases:
+  - name: admit-one-db
+    databaseName: admit_one
+    user: admit_one
+    plan: free
+    region: oregon
+    postgresMajorVersion: '17'

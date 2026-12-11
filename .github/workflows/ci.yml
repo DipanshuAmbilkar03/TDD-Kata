@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: admitone
+          POSTGRES_PASSWORD: admitone_ci_password
+          POSTGRES_DB: event_ticket
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U admitone -d event_ticket"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://admitone:admitone_ci_password@localhost:5432/event_ticket
+      TEST_DATABASE_URL: postgres://admitone:admitone_ci_password@localhost:5432/event_ticket_test
+      JWT_SECRET: ci-only-secret-that-is-long-enough-for-hs256-signing
+      BCRYPT_ROUNDS: 4
+      RATE_LIMIT_DISABLED: 'true'
+      COOKIE_SECURE: 'false'
+      LOG_LEVEL: silent
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - name: Create the test database
+        run: psql "$DATABASE_URL" -c 'CREATE DATABASE event_ticket_test'
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run lint
