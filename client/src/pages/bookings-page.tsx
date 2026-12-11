@@ -78,35 +78,21 @@ export function BookingsPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pb-8 pt-8 sm:px-8 sm:pt-12">
       <div className="border-b border-ink/15 pb-6 sm:pb-8">
-        <p className="label-caps text-accent-deep">Your stubs</p>
-        <div className="mt-2 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <h1 className="sr-only">My bookings</h1>
+        <dl className="flex gap-6 sm:gap-8">
           <div>
-            <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink">
-              Nights you&apos;ve
-              <br />
-              <span className="display-soft italic text-accent-deep">claimed.</span>
-            </h1>
-            <p className="mt-3 max-w-md text-[0.84rem] leading-relaxed text-muted sm:mt-4 sm:text-sm">
-              Everything you have booked, in one place. Cancel before the doors open and the seats
-              go straight back on the board.
-            </p>
+            <dt className="label-caps text-muted">Upcoming</dt>
+            <dd className="mt-1 font-display text-2xl font-semibold leading-none text-ink sm:text-3xl">
+              {String(upcomingCount).padStart(2, '0')}
+            </dd>
           </div>
-
-          <dl className="flex gap-6 border-l-0 border-ink/15 sm:border-l sm:pl-6">
-            <div>
-              <dt className="label-caps text-muted">Upcoming</dt>
-              <dd className="mt-1 font-display text-2xl font-semibold leading-none text-ink sm:text-3xl">
-                {String(upcomingCount).padStart(2, '0')}
-              </dd>
-            </div>
-            <div>
-              <dt className="label-caps text-muted">Seats held</dt>
-              <dd className="mt-1 font-display text-2xl font-semibold leading-none text-ink sm:text-3xl">
-                {String(seatsHeld).padStart(2, '0')}
-              </dd>
-            </div>
-          </dl>
-        </div>
+          <div>
+            <dt className="label-caps text-muted">Seats held</dt>
+            <dd className="mt-1 font-display text-2xl font-semibold leading-none text-ink sm:text-3xl">
+              {String(seatsHeld).padStart(2, '0')}
+            </dd>
+          </div>
+        </dl>
       </div>
 
       <div className="mt-5 flex items-center justify-between gap-4 sm:mt-6">

@@ -88,17 +88,8 @@ export function AdminPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-8 pt-12 sm:px-8">
-      <div className="flex flex-col gap-6 border-b border-ink/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="label-caps text-accent-deep">The back office</p>
-          <h1 className="mt-2 text-[clamp(2.4rem,5vw,3.6rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink">
-            Mind the shop.
-          </h1>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-            Add nights, adjust capacity, and keep the calendar honest. Everything here is live the
-            moment you save it.
-          </p>
-        </div>
+      <div className="flex justify-end border-b border-ink/15 pb-8">
+        <h1 className="sr-only">Manage events</h1>
         <Button
           variant="primary"
           size="lg"

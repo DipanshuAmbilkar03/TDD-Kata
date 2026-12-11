@@ -47,14 +47,6 @@ export function Logo({ inverted = false }: { inverted?: boolean }) {
         >
           Admit One
         </span>
-        <span
-          className={cn(
-            'mt-1 hidden font-mono text-[0.52rem] uppercase tracking-[0.26em] sm:block',
-            inverted ? 'text-paper/55' : 'text-muted',
-          )}
-        >
-          Nights worth keeping
-        </span>
       </span>
     </span>
   );

@@ -128,11 +128,6 @@ export function EventsPage() {
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </span>
               </a>
-              <span className="font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.14em] text-muted">
-                Free to join
-                <br />
-                Cancel until doors
-              </span>
             </div>
           </div>
 
